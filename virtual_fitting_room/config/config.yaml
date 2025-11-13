@@ -1,0 +1,100 @@
+# Virtual Fitting Room Configuration
+
+# Camera settings
+camera:
+  width: 1280
+  height: 720
+  fps: 30
+  depth_fps: 30
+
+  # Depth settings
+  depth_min: 0.3  # meters
+  depth_max: 3.0  # meters
+
+  # Enable/disable streams
+  enable_rgb: true
+  enable_depth: true
+  enable_ir: false
+
+# Pose detection settings
+pose:
+  model_complexity: 1  # 0, 1, or 2 (higher = more accurate but slower)
+  min_detection_confidence: 0.5
+  min_tracking_confidence: 0.5
+  smooth_landmarks: true
+
+  # Key landmarks for clothing alignment
+  use_landmarks:
+    - LEFT_SHOULDER
+    - RIGHT_SHOULDER
+    - LEFT_HIP
+    - RIGHT_HIP
+    - LEFT_ELBOW
+    - RIGHT_ELBOW
+    - NOSE
+
+# Segmentation settings
+segmentation:
+  model: "selfie"  # "selfie" or "general"
+  threshold: 0.5
+  blur_kernel: 5
+  refine_edges: true
+
+# Depth processing
+depth:
+  bilateral_filter: true
+  filter_magnitude: 2
+  filter_smooth_alpha: 0.4
+  filter_smooth_delta: 20
+
+  # Occlusion handling
+  occlusion_threshold: 0.05  # meters
+  hand_depth_offset: 0.1     # meters
+
+# Clothing overlay
+clothing:
+  default_item: "tshirt_blue"
+  scale_factor: 1.0
+  alpha_blending: 0.85
+
+  # Automatic scaling based on body
+  auto_scale: true
+  shoulder_width_reference: 0.4  # meters
+
+  # Perspective correction
+  enable_perspective: true
+  max_rotation_angle: 45  # degrees
+
+# Rendering
+rendering:
+  show_pose_landmarks: false
+  show_depth_map: false
+  show_fps: true
+  show_instructions: true
+
+  # Performance
+  skip_frames: 0  # Process every Nth frame (0 = process all)
+  async_processing: true
+
+# UI
+ui:
+  window_name: "Virtual Fitting Room"
+  fullscreen: false
+  mirror_mode: true  # Flip horizontally for mirror effect
+
+# Keyboard shortcuts
+shortcuts:
+  quit: ['q', 'esc']
+  toggle_depth: 'd'
+  toggle_pose: 'p'
+  screenshot: 's'
+  pause: 'space'
+  next_clothing: 'right'
+  prev_clothing: 'left'
+
+# Debug
+debug:
+  verbose: false
+  save_frames: false
+  frame_save_dir: "debug_frames"
+  log_performance: true

@@ -1,0 +1,28 @@
+# Virtual Fitting Room Requirements
+
+# Core dependencies
+numpy>=1.21.0
+opencv-python>=4.8.0
+opencv-contrib-python>=4.8.0
+
+# Intel RealSense SDK
+pyrealsense2>=2.54.0
+
+# Pose detection and segmentation
+mediapipe>=0.10.0
+pillow>=9.0.0
+
+# 3D processing
+open3d>=0.17.0
+
+# Machine learning (for optional segmentation)
+tensorflow>=2.13.0
+# torch>=2.0.0  # Uncomment if using PyTorch instead
+
+# Utilities
+scipy>=1.9.0
+scikit-image>=0.21.0
+tqdm>=4.65.0
+
+# Optional: for better performance
+numba>=0.57.0
